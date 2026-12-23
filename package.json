@@ -1,0 +1,228 @@
+{
+  "name": "word-reader",
+  "displayName": "Word Reader",
+  "description": "View and edit Word documents (.docx, .docm) in VS Code. Keeps styles, headers, comments, macros and everything else in the file when saving.",
+  "version": "0.1.0",
+  "publisher": "ZacharyBenjaminGohYuLiang",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YuLiangGoh/word-reader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YuLiangGoh/word-reader/issues"
+  },
+  "homepage": "https://github.com/YuLiangGoh/word-reader#readme",
+  "galleryBanner": {
+    "color": "#2B4C8C",
+    "theme": "dark"
+  },
+  "keywords": [
+    "word",
+    "docx",
+    "docm",
+    "document",
+    "viewer",
+    "editor",
+    "office"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "wordReader.document",
+        "displayName": "Word Reader",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          },
+          {
+            "filenamePattern": "*.docm"
+          },
+          {
+            "filenamePattern": "*.dotx"
+          },
+          {
+            "filenamePattern": "*.dotm"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "word-document",
+        "aliases": [
+          "Word Document"
+        ],
+        "extensions": [
+          ".docx",
+          ".docm",
+          ".dotx",
+          ".dotm"
+        ],
+        "filenamePatterns": [
+          "*LgBkAG8AYwB4AA==",
+          "*4AZABvAGMAeAA=",
+          "*uAGQAbwBjAHgA",
+          "*LgBEAE8AQwBYAA==",
+          "*4ARABPAEMAWAA=",
+          "*uAEQATwBDAFgA",
+          "*LgBEAG8AYwB4AA==",
+          "*4ARABvAGMAeAA=",
+          "*uAEQAbwBjAHgA",
+          "*LgBkAG8AYwBtAA==",
+          "*4AZABvAGMAbQA=",
+          "*uAGQAbwBjAG0A",
+          "*LgBEAE8AQwBNAA==",
+          "*4ARABPAEMATQA=",
+          "*uAEQATwBDAE0A",
+          "*LgBEAG8AYwBtAA==",
+          "*4ARABvAGMAbQA=",
+          "*uAEQAbwBjAG0A",
+          "*LgBkAG8AdAB4AA==",
+          "*4AZABvAHQAeAA=",
+          "*uAGQAbwB0AHgA",
+          "*LgBEAE8AVABYAA==",
+          "*4ARABPAFQAWAA=",
+          "*uAEQATwBUAFgA",
+          "*LgBEAG8AdAB4AA==",
+          "*4ARABvAHQAeAA=",
+          "*uAEQAbwB0AHgA",
+          "*LgBkAG8AdABtAA==",
+          "*4AZABvAHQAbQA=",
+          "*uAGQAbwB0AG0A",
+          "*LgBEAE8AVABNAA==",
+          "*4ARABPAFQATQA=",
+          "*uAEQATwBUAE0A",
+          "*LgBEAG8AdABtAA==",
+          "*4ARABvAHQAbQA=",
+          "*uAEQAbwB0AG0A"
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "[word-document]": {
+        "files.autoSave": "off"
+      }
+    },
+    "commands": [
+      {
+        "command": "wordReader.open",
+        "title": "Open with Word Reader",
+        "category": "Word Reader"
+      },
+      {
+        "command": "wordReader.save",
+        "title": "Save Document",
+        "category": "Word Reader",
+        "icon": "$(save)",
+        "enablement": "activeCustomEditorId == wordReader.document"
+      },
+      {
+        "command": "wordReader.find",
+        "title": "Find",
+        "category": "Word Reader",
+        "enablement": "activeCustomEditorId == wordReader.document"
+      },
+      {
+        "command": "wordReader.replace",
+        "title": "Find and Replace",
+        "category": "Word Reader",
+        "enablement": "activeCustomEditorId == wordReader.document"
+      },
+      {
+        "command": "wordReader.outline",
+        "title": "Toggle Outline",
+        "category": "Word Reader",
+        "enablement": "activeCustomEditorId == wordReader.document"
+      },
+      {
+        "command": "wordReader.comments",
+        "title": "Toggle Comments",
+        "category": "Word Reader",
+        "enablement": "activeCustomEditorId == wordReader.document"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "wordReader.open",
+          "when": "resourceExtname =~ /^\\.(docx|docm|dotx|dotm)$/i",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "wordReader.save",
+          "when": "activeCustomEditorId == wordReader.document",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Word Reader",
+      "properties": {
+        "wordReader.paperMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show pages on white like Word, whatever the colour theme. When off, dark themes get dark pages. Also toggled with the page button in the toolbar."
+        },
+        "wordReader.spellCheck": {
+          "type": "boolean",
+          "default": false,
+          "description": "Underline spelling mistakes while editing, where the system provides a spell checker."
+        },
+        "wordReader.maxFileSizeMB": {
+          "type": "number",
+          "default": 50,
+          "description": "Warn before opening files larger than this (MB)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "vsce package",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "dev": "node esbuild.mjs && esbuild dev/server.ts --bundle --platform=node --outfile=dev/out/server.js --log-level=error && node dev/out/server.js",
+    "test:e2e": "node esbuild.mjs && esbuild test/e2e/runTest.ts test/e2e/suite.ts --bundle --platform=node --format=cjs --outdir=test/e2e/out --external:vscode --log-level=error && node test/e2e/out/runTest.js",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-dropcursor": "^1.8.4",
+    "prosemirror-gapcursor": "^1.4.1",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-inputrules": "^1.7.0",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-tables": "^1.8.5",
+    "prosemirror-transform": "^1.13.1",
+    "prosemirror-view": "^1.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.vsix
+.vscode-test/
+dev/out/
+test/e2e/out/
+
+# Real documents dropped in the project root are never committed
+/*.docx
+/*.docm
+/*.doc
+/*.dotx
